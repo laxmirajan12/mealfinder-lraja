@@ -37,7 +37,7 @@ export function AboutPage() {
 
       <section className="about about-page__body">
         <p className="about__lede">
-          Zomato AI Recommender helps you pick where to eat. Every restaurant on
+          Zomato AI Meal Finder helps you pick where to eat. Every restaurant on
           screen comes from the filtered Zomato dataset, never from model
           invention.
         </p>

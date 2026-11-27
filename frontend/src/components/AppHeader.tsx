@@ -11,7 +11,7 @@ export function AppHeader({ route }: AppHeaderProps) {
         <a
           className="app-header__brand"
           href="#"
-          aria-label="Zomato AI Recommender, go to home"
+          aria-label="Zomato AI Meal Finder, go to home"
         >
           <svg className="logo-mark" viewBox="0 0 32 32" aria-hidden="true">
             <defs>
@@ -49,7 +49,7 @@ export function AppHeader({ route }: AppHeaderProps) {
               strokeLinejoin="round"
             />
           </svg>
-          <span className="app-header__name">Zomato AI Recommender</span>
+          <span className="app-header__name">Zomato AI Meal Finder</span>
         </a>
         <nav className="app-header__nav" aria-label="Primary">
           <a
