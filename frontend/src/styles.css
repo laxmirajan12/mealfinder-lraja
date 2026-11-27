@@ -1364,6 +1364,21 @@ textarea {
   }
 }
 
+/* About page (separate route) */
+
+.about-page__body {
+  margin-top: 2.5rem;
+}
+
+.about-page__body .about__title {
+  margin: 0;
+}
+
+.about-page__back {
+  margin-top: 2rem;
+  text-decoration: none;
+}
+
 /* ---------- Footer ---------- */
 
 .app-footer {

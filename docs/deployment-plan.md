@@ -121,13 +121,15 @@ Set these under the service's **Variables** tab. Do not upload `.env`.
 | `MAX_CANDIDATES` | No | `15` (default). |
 | `MAX_RESULTS` | No | `5` (default). |
 
-Railway injects `PORT` automatically. Do not set it yourself.
+Railway injects `PORT` automatically at runtime. It does **not** appear in the Variables tab, so do not add it yourself. To confirm the value, check the deploy logs for a line such as `Uvicorn running on http://0.0.0.0:<number>`. The start command already reads it through `$PORT`.
 
 ### 5.3 Public domain
 
-1. **Settings -> Networking -> Generate Domain**.
-2. Copy the URL, for example `https://zomato-api-production.up.railway.app`.
-3. Paste it into the `destination` in `frontend/vercel.json` (Section 4, step 3).
+1. Open the service's **Settings -> Networking** section (Public Networking).
+2. If **Generate Domain** is greyed out, a public domain may already exist. Check this section for a `*.up.railway.app` address and use that. Also confirm the service has a successful deployment first, since the domain option can be unavailable before then.
+3. If no domain is listed and the button is still disabled, check that the deployment succeeded, then refresh the page. If it still does not appear, use the Railway help docs or support to confirm your plan allows public domains.
+4. Copy the URL, for example `https://zomato-api-production.up.railway.app`.
+5. Paste it into the `destination` in `frontend/vercel.json` (Section 4, step 3).
 
 ### 5.4 Cost guardrail
 

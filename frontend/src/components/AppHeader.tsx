@@ -1,28 +1,17 @@
-import type { MouseEvent } from "react";
+import type { Route } from "../hooks/useRoute";
 
-/** Smooth-scroll to an element id instead of relying on hash navigation. */
-function scrollToId(event: MouseEvent, id: string) {
-  const target = document.getElementById(id);
-  if (!target) return;
-  event.preventDefault();
-  target.scrollIntoView({ behavior: "smooth", block: "start" });
-  target.focus({ preventScroll: true });
+interface AppHeaderProps {
+  route: Route;
 }
 
-function scrollToTop(event: MouseEvent) {
-  event.preventDefault();
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-export function AppHeader() {
+export function AppHeader({ route }: AppHeaderProps) {
   return (
     <header className="app-header">
       <div className="app-header__inner">
         <a
           className="app-header__brand"
-          href="#top"
-          aria-label="Zomato AI Recommender, back to top"
-          onClick={scrollToTop}
+          href="#"
+          aria-label="Zomato AI Recommender, go to home"
         >
           <svg className="logo-mark" viewBox="0 0 32 32" aria-hidden="true">
             <defs>
@@ -63,7 +52,11 @@ export function AppHeader() {
           <span className="app-header__name">Zomato AI Recommender</span>
         </a>
         <nav className="app-header__nav" aria-label="Primary">
-          <a className="pill-link" href="#about" onClick={(e) => scrollToId(e, "about")}>
+          <a
+            className="pill-link"
+            href="#about"
+            aria-current={route === "about" ? "page" : undefined}
+          >
             About
           </a>
         </nav>
