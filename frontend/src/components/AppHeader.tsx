@@ -2,66 +2,61 @@ import type { Route } from "../hooks/useRoute";
 
 interface AppHeaderProps {
   route: Route;
+  locationCount: number;
 }
 
-export function AppHeader({ route }: AppHeaderProps) {
+export function AppHeader({ route, locationCount }: AppHeaderProps) {
   return (
     <header className="app-header">
-      <div className="app-header__inner">
+      <div className="wrap app-header__inner">
         <a
           className="app-header__brand"
           href="#"
           aria-label="Zomato AI Meal Finder, go to home"
         >
-          <svg className="logo-mark" viewBox="0 0 32 32" aria-hidden="true">
-            <defs>
-              <linearGradient
-                id="logoGrad"
-                x1="0"
-                y1="0"
-                x2="32"
-                y2="32"
-                gradientUnits="userSpaceOnUse"
-              >
-                <stop offset="0%" stopColor="#FF4B5C" />
-                <stop offset="20%" stopColor="#FF9F1C" />
-                <stop offset="40%" stopColor="#FFD23F" />
-                <stop offset="60%" stopColor="#3BD671" />
-                <stop offset="80%" stopColor="#3B82F6" />
-                <stop offset="100%" stopColor="#A855F7" />
-              </linearGradient>
-            </defs>
-            <circle cx="16" cy="16" r="15" fill="#1e1e1e" stroke="url(#logoGrad)" strokeWidth="2" />
+          <svg className="logo-mark" viewBox="0 0 28 28" aria-hidden="true">
+            <rect width="28" height="28" rx="7" fill="#b8381f" />
             <path
-              d="M11 8v6a3 3 0 0 0 3 3v7M9 8v5M13 8v5"
+              d="M9.5 7.5v5.5a2.5 2.5 0 0 0 2.5 2.5v5M7.5 7.5v4.5M11.5 7.5v4.5"
               fill="none"
-              stroke="url(#logoGrad)"
-              strokeWidth="2"
+              stroke="#fffdf9"
+              strokeWidth="1.8"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
             <path
-              d="M21 8c2 0 3.5 2.2 3.5 5S23 18 21 18v6"
+              d="M17.5 7.5c1.8 0 3 1.9 3 4.2s-1.2 4.3-3 4.3v4.5"
               fill="none"
-              stroke="url(#logoGrad)"
-              strokeWidth="2"
+              stroke="#fffdf9"
+              strokeWidth="1.8"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
           </svg>
           <span className="app-header__name">Zomato AI Meal Finder</span>
         </a>
+
         <nav className="app-header__nav" aria-label="Primary">
           <a
-            className="pill-link"
+            className="nav-link"
+            href="#"
+            aria-current={route === "home" ? "page" : undefined}
+          >
+            Finder
+          </a>
+          <a
+            className="nav-link"
             href="#about"
             aria-current={route === "about" ? "page" : undefined}
           >
-            About
+            How it works
           </a>
+          <span className="nav-badge" aria-label="Dataset status">
+            <span className="nav-badge__dot" aria-hidden="true" />
+            {locationCount > 0 ? `${locationCount} areas indexed` : "Bangalore dataset"}
+          </span>
         </nav>
       </div>
-      <div className="rainbow-line" aria-hidden="true" />
     </header>
   );
 }

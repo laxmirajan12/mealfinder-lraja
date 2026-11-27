@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 
 interface PillLabelProps {
   htmlFor?: string;
-  /** Which rainbow dot to show: a–e, or "rainbow". */
   dot?: "a" | "b" | "c" | "d" | "e" | "rainbow";
   required?: boolean;
   large?: boolean;
@@ -10,19 +9,14 @@ interface PillLabelProps {
   children: ReactNode;
 }
 
-/** Pill-shaped form label with a rainbow dot. */
 export function PillLabel({
   htmlFor,
-  dot = "a",
   required = false,
-  large = false,
   as = "label",
   children,
 }: PillLabelProps) {
-  const className = `pill-label${large ? " pill-label--lg" : ""}`;
   const content = (
     <>
-      <span className={`dot dot--${dot}`} aria-hidden="true" />
       {children}
       {required && (
         <span className="required" aria-hidden="true">
@@ -32,10 +26,10 @@ export function PillLabel({
     </>
   );
 
-  if (as === "legend") return <legend className={className}>{content}</legend>;
-  if (as === "div") return <div className={className}>{content}</div>;
+  if (as === "legend") return <legend className="field__label">{content}</legend>;
+  if (as === "div") return <div className="field__label">{content}</div>;
   return (
-    <label className={className} htmlFor={htmlFor}>
+    <label className="field__label" htmlFor={htmlFor}>
       {content}
     </label>
   );

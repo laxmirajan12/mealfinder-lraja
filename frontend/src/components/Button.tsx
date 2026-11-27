@@ -4,14 +4,15 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: "primary" | "secondary";
   block?: boolean;
   loading?: boolean;
+  arrow?: boolean;
   children: ReactNode;
 }
 
-/** Pill button with primary (rainbow) and secondary variants. */
 export function Button({
   variant = "primary",
   block = false,
   loading = false,
+  arrow = false,
   className = "",
   disabled,
   children,
@@ -35,7 +36,23 @@ export function Button({
       {...rest}
     >
       {loading && <span className="btn__spinner" aria-hidden="true" />}
-      {children}
+      <span>{children}</span>
+      {arrow && !loading && (
+        <svg
+          className="m-arrow"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M3.5 8h9M8.5 4l4 4-4 4"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      )}
     </button>
   );
 }

@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AboutPage } from "./components/AboutPage";
 import { AppFooter } from "./components/AppFooter";
 import { AppHeader } from "./components/AppHeader";
@@ -8,14 +8,15 @@ import { ResultsPanel } from "./components/ResultsPanel";
 import { useMeta } from "./hooks/useMeta";
 import { useRecommendations } from "./hooks/useRecommendations";
 import { useRoute } from "./hooks/useRoute";
+import type { Preferences } from "./types";
 
 export default function App() {
   const route = useRoute();
   const meta = useMeta();
   const { state, run, retry } = useRecommendations();
   const locationRef = useRef<HTMLInputElement | null>(null);
+  const [preset, setPreset] = useState<Preferences | null>(null);
 
-  // Each page starts at the top when navigated to.
   useEffect(() => {
     window.scrollTo({ top: 0 });
   }, [route]);
@@ -27,32 +28,44 @@ export default function App() {
     window.setTimeout(() => input.focus(), 250);
   }
 
+  function handlePreset(prefs: Preferences) {
+    setPreset({ ...prefs });
+    run(prefs);
+  }
+
   return (
     <>
-      <div className="bg-blobs" aria-hidden="true">
-        <span className="bg-blob bg-blob--tl" />
-        <span className="bg-blob bg-blob--br" />
-      </div>
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
 
-      <AppHeader route={route} />
+      <AppHeader route={route} locationCount={meta.locations.length} />
 
-      <main className="page">
-        {route === "about" ? (
-          <AboutPage />
-        ) : (
-          <>
-            <Hero />
-            <div className="layout">
-              <PreferencesForm
-                meta={meta}
-                loading={state.status === "loading"}
-                locationRef={locationRef}
-                onSubmit={run}
-              />
-              <ResultsPanel state={state} onRetry={retry} onAdjust={focusLocation} />
-            </div>
-          </>
-        )}
+      <main id="main-content" className="page">
+        <div className="wrap">
+          {route === "about" ? (
+            <AboutPage />
+          ) : (
+            <>
+              <Hero locationCount={meta.locations.length} cuisineCount={meta.cuisines.length} />
+              <div className="layout">
+                <PreferencesForm
+                  meta={meta}
+                  loading={state.status === "loading"}
+                  locationRef={locationRef}
+                  preset={preset}
+                  onSubmit={run}
+                />
+                <ResultsPanel
+                  state={state}
+                  onRetry={retry}
+                  onAdjust={focusLocation}
+                  onSelectPreset={handlePreset}
+                />
+              </div>
+            </>
+          )}
+        </div>
       </main>
 
       <AppFooter />

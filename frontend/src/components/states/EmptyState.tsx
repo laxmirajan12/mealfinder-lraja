@@ -1,7 +1,7 @@
 import type { Preferences } from "../../types";
 import { capitalize } from "../../utils";
 import { Button } from "../Button";
-import { Chip, type ChipTone } from "../Chip";
+import { Chip } from "../Chip";
 import { Icon } from "../Icon";
 
 interface EmptyStateProps {
@@ -11,28 +11,26 @@ interface EmptyStateProps {
 }
 
 export function EmptyState({ prefs, summary, onAdjust }: EmptyStateProps) {
-  const filters: { icon: string; tone: ChipTone; text: string }[] = [
-    { icon: "location_on", tone: "c0", text: prefs.location.trim() || "Any location" },
-    { icon: "payments", tone: "c2", text: capitalize(prefs.budget) },
-    { icon: "dinner_dining", tone: "c1", text: prefs.cuisine.trim() || "Any cuisine" },
-    { icon: "star", tone: "c5", text: `${prefs.min_rating.toFixed(1)}+` },
+  const filters: { icon: string; text: string }[] = [
+    { icon: "location_on", text: prefs.location.trim() || "Any area" },
+    { icon: "payments", text: `${capitalize(prefs.budget)} budget` },
+    { icon: "dinner_dining", text: prefs.cuisine.trim() || "Any cuisine" },
+    { icon: "star", text: `${prefs.min_rating.toFixed(1)}+ rating` },
   ];
   if (prefs.additional_preferences) {
-    filters.push({ icon: "notes", tone: "c3", text: prefs.additional_preferences });
+    filters.push({ icon: "notes", text: prefs.additional_preferences });
   }
 
   return (
-    <div className="card state state--empty">
-      <div className="state__orb state__orb--ring" aria-hidden="true">
-        <span className="material-symbols-outlined">restaurant_menu</span>
-        <span className="state__orb-badge material-symbols-outlined">search_off</span>
+    <div className="card state-panel state-panel--centered">
+      <div className="state-badge" aria-hidden="true">
+        <Icon name="search_off" />
       </div>
-      <h2 className="state__title">No restaurants match your preferences</h2>
+      <h3 className="state__title">No restaurants match these filters</h3>
       <p className="state__copy">{summary}</p>
-      <p className="eyebrow">Your active filters</p>
-      <div className="chip-row chip-row--center">
+      <div className="chip-row chip-row--center" aria-label="Active filters">
         {filters.map((filter) => (
-          <Chip key={filter.icon} tone={filter.tone}>
+          <Chip key={filter.icon}>
             <Icon name={filter.icon} />
             {filter.text}
           </Chip>
@@ -40,8 +38,7 @@ export function EmptyState({ prefs, summary, onAdjust }: EmptyStateProps) {
       </div>
       <div className="state__actions">
         <Button variant="secondary" type="button" onClick={onAdjust}>
-          <Icon name="tune" />
-          Adjust preferences
+          Adjust filters
         </Button>
       </div>
     </div>

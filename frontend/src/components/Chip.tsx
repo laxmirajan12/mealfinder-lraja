@@ -1,28 +1,19 @@
 import type { ReactNode } from "react";
 
-export type ChipTone =
-  | "neutral"
-  | "soft"
-  | "c0"
-  | "c1"
-  | "c2"
-  | "c3"
-  | "c4"
-  | "c5";
+export type ChipTone = "neutral" | "soft" | "accent" | "c0" | "c1" | "c2" | "c3" | "c4" | "c5";
 
 interface ChipProps {
   tone?: ChipTone;
   children: ReactNode;
 }
 
-/** Pill-shaped chip / badge / tag. Rainbow tones c0–c5 cycle on cuisine tags. */
+/** Neutral editorial chip. Legacy c0-c5 map cleanly to neutral surface so no rainbow noise appears. */
 export function Chip({ tone = "neutral", children }: ChipProps) {
   const toneClass =
-    tone === "neutral" ? "" : tone === "soft" ? "chip--soft" : `chip--${tone}`;
+    tone === "soft" ? "chip--soft" : tone === "accent" ? "chip--accent" : "";
   return <span className={`chip ${toneClass}`.trim()}>{children}</span>;
 }
 
-/** Pick the rainbow tone for the nth tag. */
-export function toneAt(index: number): ChipTone {
-  return `c${index % 6}` as ChipTone;
+export function toneAt(_index: number): ChipTone {
+  return "neutral";
 }

@@ -1,6 +1,4 @@
-import type { ViewState } from "../types";
-import { Chip } from "./Chip";
-import { PillLabel } from "./PillLabel";
+import type { Preferences, ViewState } from "../types";
 import { RestaurantCard } from "./RestaurantCard";
 import { SummaryCard } from "./SummaryCard";
 import { EmptyState } from "./states/EmptyState";
@@ -12,16 +10,37 @@ interface ResultsPanelProps {
   state: ViewState;
   onRetry: () => void;
   onAdjust: () => void;
+  onSelectPreset: (prefs: Preferences) => void;
 }
 
-export function ResultsPanel({ state, onRetry, onAdjust }: ResultsPanelProps) {
+export function ResultsPanel({
+  state,
+  onRetry,
+  onAdjust,
+  onSelectPreset,
+}: ResultsPanelProps) {
+  const resultMeta =
+    state.status === "success"
+      ? `${state.data.recommendations.length} shown of ${state.data.candidate_count} matches`
+      : state.status === "loading"
+        ? "Searching dataset…"
+        : "Grounded results";
+
   return (
     <section
       className="layout__results results"
+      aria-labelledby="results-heading"
       aria-live="polite"
       aria-busy={state.status === "loading"}
     >
-      {state.status === "idle" && <IdleState />}
+      <div className="section-head">
+        <h2 id="results-heading" className="section-head__title">
+          {state.status === "success" ? "Ranked restaurants" : "Recommendations"}
+        </h2>
+        <span className="section-head__meta">{resultMeta}</span>
+      </div>
+
+      {state.status === "idle" && <IdleState onSelectPreset={onSelectPreset} />}
       {state.status === "loading" && <LoadingState prefs={state.prefs} />}
       {state.status === "empty" && (
         <EmptyState prefs={state.prefs} summary={state.summary} onAdjust={onAdjust} />
@@ -30,16 +49,8 @@ export function ResultsPanel({ state, onRetry, onAdjust }: ResultsPanelProps) {
         <ErrorState message={state.message} onRetry={onRetry} />
       )}
       {state.status === "success" && (
-        <div className="state state--success">
-          <SummaryCard summary={state.data.summary} />
-          <div className="results-head">
-            <PillLabel as="div" large dot="rainbow">
-              Top picks
-            </PillLabel>
-            <Chip tone="soft">
-              Based on {state.data.candidate_count} matching restaurants
-            </Chip>
-          </div>
+        <div className="state--success">
+          {state.data.summary && <SummaryCard summary={state.data.summary} />}
           <ol className="cards">
             {state.data.recommendations.map((restaurant, index) => (
               <RestaurantCard

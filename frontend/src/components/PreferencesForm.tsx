@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type RefObject } from "react";
+import { useEffect, useState, type FormEvent, type RefObject } from "react";
 import type { Budget, Meta, Preferences } from "../types";
 import { BUDGET_HINTS, MAX_ADDITIONAL } from "../utils";
 import { Button } from "./Button";
@@ -12,6 +12,7 @@ interface PreferencesFormProps {
   meta: Meta;
   loading: boolean;
   locationRef: RefObject<HTMLInputElement | null>;
+  preset?: Preferences | null;
   onSubmit: (prefs: Preferences) => void;
 }
 
@@ -19,6 +20,7 @@ export function PreferencesForm({
   meta,
   loading,
   locationRef,
+  preset,
   onSubmit,
 }: PreferencesFormProps) {
   const [location, setLocation] = useState("");
@@ -28,18 +30,35 @@ export function PreferencesForm({
   const [minRating, setMinRating] = useState(3.5);
   const [additional, setAdditional] = useState("");
 
+  useEffect(() => {
+    if (!preset) return;
+    setLocation(preset.location);
+    setBudget(preset.budget);
+    setCuisines(
+      preset.cuisine
+        ? preset.cuisine
+            .split(",")
+            .map((item) => item.trim())
+            .filter(Boolean)
+            .slice(0, MAX_CUISINES)
+        : []
+    );
+    setCuisineDraft("");
+    setMinRating(preset.min_rating);
+    setAdditional(preset.additional_preferences ?? "");
+  }, [preset]);
+
   const length = additional.length;
   const counterTone =
     length >= MAX_ADDITIONAL
-      ? " value-pill--error"
+      ? " mono-pill--error"
       : length >= 450
-        ? " value-pill--warn"
+        ? " mono-pill--warn"
         : "";
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
 
-    // Include any half-typed cuisine so nothing the user entered is dropped.
     const pending = cuisineDraft.trim();
     const allCuisines =
       pending && !cuisines.some((c) => c.toLowerCase() === pending.toLowerCase())
@@ -59,39 +78,37 @@ export function PreferencesForm({
 
   return (
     <aside className="layout__form" aria-labelledby="prefs-heading">
-      <div className="pill-label pill-label--lg">
-        <span className="dot dot--rainbow" aria-hidden="true" />
-        <h2 id="prefs-heading">Your preferences</h2>
+      <div className="section-head">
+        <h2 id="prefs-heading" className="section-head__title">
+          Search filters
+        </h2>
+        <span className="section-head__meta">Required *</span>
       </div>
 
       <form className="card form" noValidate onSubmit={handleSubmit}>
         <div className="field">
-          <PillLabel htmlFor="location" dot="a">
-            Location
-          </PillLabel>
+          <PillLabel htmlFor="location">Neighborhood</PillLabel>
           <ComboInput
             id="location"
             inputRef={locationRef}
             value={location}
             onChange={setLocation}
             options={meta.locations}
-            placeholder="e.g., Koramangala, Bangalore"
+            placeholder="e.g., Indiranagar, Koramangala"
           />
-          <p className="field__hint">Optional. Leave blank to search every area.</p>
+          <p className="field__hint">Optional. Leave blank to include all areas.</p>
         </div>
 
         <fieldset className="field fieldset">
-          <PillLabel as="legend" dot="b" required>
-            Budget
+          <PillLabel as="legend" required>
+            Budget for two
           </PillLabel>
           <SegmentedControl name="budget" value={budget} onChange={setBudget} />
           <p className="field__hint">{BUDGET_HINTS[budget]}</p>
         </fieldset>
 
         <div className="field">
-          <PillLabel htmlFor="cuisine" dot="c">
-            Cuisine
-          </PillLabel>
+          <PillLabel htmlFor="cuisine">Cuisine</PillLabel>
           <CuisineInput
             id="cuisine"
             selected={cuisines}
@@ -100,28 +117,22 @@ export function PreferencesForm({
             onDraftChange={setCuisineDraft}
             options={meta.cuisines}
           />
-          <p className="field__hint">
-            Optional. Leave blank to include every restaurant.
-          </p>
+          <p className="field__hint">Optional. Leave blank to search every cuisine.</p>
         </div>
 
         <div className="field">
           <div className="field__row">
-            <PillLabel htmlFor="min_rating" dot="d">
-              Minimum rating
-            </PillLabel>
-            <span className="value-pill">{minRating.toFixed(1)}</span>
+            <PillLabel htmlFor="min_rating">Minimum rating</PillLabel>
+            <span className="mono-pill">{minRating.toFixed(1)} / 5.0</span>
           </div>
           <RatingSlider id="min_rating" value={minRating} onChange={setMinRating} />
         </div>
 
         <div className="field">
           <div className="field__row">
-            <PillLabel htmlFor="additional_preferences" dot="e">
-              Additional preferences
-            </PillLabel>
-            <span className={`value-pill value-pill--sm${counterTone}`}>
-              {length} / {MAX_ADDITIONAL}
+            <PillLabel htmlFor="additional_preferences">Dining notes</PillLabel>
+            <span className={`mono-pill${counterTone}`}>
+              {length}/{MAX_ADDITIONAL}
             </span>
           </div>
           <textarea
@@ -130,13 +141,13 @@ export function PreferencesForm({
             rows={3}
             maxLength={MAX_ADDITIONAL}
             value={additional}
-            placeholder="e.g., Rooftop seating, quiet ambiance, vegan options…"
+            placeholder="e.g., quiet dinner for four, quick lunch, good desserts"
             onChange={(event) => setAdditional(event.target.value)}
           />
         </div>
 
-        <Button type="submit" block loading={loading}>
-          {loading ? "Finding picks…" : "Find restaurants"}
+        <Button type="submit" block loading={loading} arrow>
+          {loading ? "Ranking matches…" : "Find restaurants"}
         </Button>
       </form>
     </aside>

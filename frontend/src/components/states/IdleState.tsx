@@ -1,55 +1,97 @@
-import { Chip } from "../Chip";
+import type { Preferences } from "../../types";
 
-export function IdleState() {
+interface IdleStateProps {
+  onSelectPreset: (prefs: Preferences) => void;
+}
+
+const PRESETS: { meta: string; title: string; sub: string; prefs: Preferences }[] = [
+  {
+    meta: "Indiranagar · Medium",
+    title: "Date night in Indiranagar",
+    sub: "Italian or Continental, 4.0+ rating, quiet dinner",
+    prefs: {
+      location: "Indiranagar",
+      budget: "medium",
+      cuisine: "Italian",
+      min_rating: 4.0,
+      additional_preferences: "Quiet ambiance good for a date night dinner",
+    },
+  },
+  {
+    meta: "Jayanagar · Low",
+    title: "South Indian under ₹500",
+    sub: "Fast service, 3.8+ rating, budget friendly",
+    prefs: {
+      location: "Jayanagar",
+      budget: "low",
+      cuisine: "South Indian",
+      min_rating: 3.8,
+      additional_preferences: "Quick service and classic breakfast or lunch",
+    },
+  },
+  {
+    meta: "Koramangala · High",
+    title: "Group dinner in Koramangala",
+    sub: "North Indian, 4.0+ rating, table booking",
+    prefs: {
+      location: "Koramangala",
+      budget: "high",
+      cuisine: "North Indian",
+      min_rating: 4.0,
+      additional_preferences: "Spacious seating for a family or group dinner",
+    },
+  },
+];
+
+export function IdleState({ onSelectPreset }: IdleStateProps) {
   return (
-    <div className="card state state--idle">
-      <div className="state__orb" aria-hidden="true">
-        <svg viewBox="0 0 48 48" className="state__orb-icon">
-          <defs>
-            <linearGradient
-              id="idleGrad"
-              x1="0"
-              y1="0"
-              x2="48"
-              y2="48"
-              gradientUnits="userSpaceOnUse"
-            >
-              <stop offset="0%" stopColor="#FF4B5C" />
-              <stop offset="20%" stopColor="#FF9F1C" />
-              <stop offset="40%" stopColor="#FFD23F" />
-              <stop offset="60%" stopColor="#3BD671" />
-              <stop offset="80%" stopColor="#3B82F6" />
-              <stop offset="100%" stopColor="#A855F7" />
-            </linearGradient>
-          </defs>
-          <path
-            d="M14 8v12a6 6 0 0 0 6 6v14M10 8v10M18 8v10"
-            fill="none"
-            stroke="url(#idleGrad)"
-            strokeWidth="3.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M32 8c3.3 0 6 3.6 6 8s-2.7 8-6 8v16"
-            fill="none"
-            stroke="url(#idleGrad)"
-            strokeWidth="3.2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <circle cx="38" cy="10" r="3" fill="url(#idleGrad)" />
-        </svg>
+    <div className="card state-panel">
+      <div>
+        <p className="state__eyebrow">Quick start</p>
+        <h3 className="state__title">Pick a preset or set your own filters</h3>
+        <p className="state__copy" style={{ marginTop: "8px" }}>
+          Choose a budget band and minimum rating on the left, or run one of these
+          common Bangalore searches right now.
+        </p>
       </div>
-      <h2 className="state__title">Enter your preferences to see top picks</h2>
-      <p className="state__copy">
-        Set a budget and minimum rating. Add a location or cuisine only if you
-        want to narrow the list.
-      </p>
-      <div className="chip-row chip-row--center">
-        <Chip>Date night in Indiranagar</Chip>
-        <Chip>Cozy ramen under ₹800</Chip>
-        <Chip>Rooftop brunch</Chip>
+
+      <div className="idle-presets" aria-label="Sample Bangalore searches">
+        {PRESETS.map((item) => (
+          <button
+            key={item.title}
+            type="button"
+            className="preset-card"
+            onClick={() => onSelectPreset(item.prefs)}
+          >
+            <span className="preset-card__meta">{item.meta}</span>
+            <span className="preset-card__title">{item.title}</span>
+            <span className="preset-card__sub">{item.sub}</span>
+          </button>
+        ))}
+      </div>
+
+      <div className="idle-steps">
+        <div className="idle-step">
+          <span className="idle-step__num">01</span>
+          <span className="idle-step__title">Structured filter first</span>
+          <span className="idle-step__copy">
+            Matches area, budget band, cuisine and rating floor in code.
+          </span>
+        </div>
+        <div className="idle-step">
+          <span className="idle-step__num">02</span>
+          <span className="idle-step__title">Model ranks top 15</span>
+          <span className="idle-step__copy">
+            Compares only verified candidates against your dining notes.
+          </span>
+        </div>
+        <div className="idle-step">
+          <span className="idle-step__num">03</span>
+          <span className="idle-step__title">Zero invented listings</span>
+          <span className="idle-step__copy">
+            Every name, price and rating comes straight from the dataset.
+          </span>
+        </div>
       </div>
     </div>
   );

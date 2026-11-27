@@ -8,16 +8,15 @@ interface ErrorStateProps {
 
 export function ErrorState({ message, onRetry }: ErrorStateProps) {
   return (
-    <div className="card state state--error">
-      <div className="state__orb state__orb--error" aria-hidden="true">
-        <span className="material-symbols-outlined filled">error</span>
+    <div className="card state-panel state-panel--centered">
+      <div className="state-badge state-badge--error" aria-hidden="true">
+        <Icon name="error" filled />
       </div>
-      <h2 className="state__title">We couldn't get recommendations</h2>
+      <h3 className="state__title">Could not load recommendations</h3>
       <p className="state__copy">{message}</p>
       <div className="state__actions">
         <Button type="button" onClick={onRetry}>
-          <Icon name="refresh" />
-          Try again
+          Retry search
         </Button>
       </div>
     </div>

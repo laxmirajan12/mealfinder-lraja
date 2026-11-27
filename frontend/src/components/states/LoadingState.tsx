@@ -1,5 +1,4 @@
 import type { Preferences } from "../../types";
-import { Icon } from "../Icon";
 
 interface LoadingStateProps {
   prefs: Preferences;
@@ -20,7 +19,7 @@ function SkeletonCard({
   return (
     <div className="card skeleton">
       <div className="skeleton__head">
-        <span className="sk sk--circle" />
+        <span className="sk sk--rank" />
         <span className="skeleton__lines">
           <span className={`sk sk--bar ${title}`} />
           <span className={`sk sk--bar sk--sm ${sub}`} />
@@ -40,21 +39,23 @@ function SkeletonCard({
 function rankingLabel(prefs: Preferences): string {
   const cuisine = prefs.cuisine.trim();
   const location = prefs.location.trim();
-  if (cuisine && location) return `Ranking top ${cuisine} spots in ${location}…`;
-  if (cuisine) return `Ranking top ${cuisine} spots…`;
-  if (location) return `Ranking top spots in ${location}…`;
-  return "Ranking top spots for your budget…";
+  if (cuisine && location) return `Ranking ${cuisine} spots in ${location}…`;
+  if (cuisine) return `Ranking ${cuisine} spots…`;
+  if (location) return `Ranking spots in ${location}…`;
+  return "Ranking matching restaurants…";
 }
 
 export function LoadingState({ prefs }: LoadingStateProps) {
   return (
-    <div className="state state--loading">
-      <div className="loading-head">
-        <Icon name="auto_awesome" className="pulse" />
-        <span className="loading-head__title">{rankingLabel(prefs)}</span>
-        <span className="loading-head__sub">
-          Filtering the dataset, then ranking with the model
-        </span>
+    <div className="state--loading">
+      <div className="loading-banner">
+        <div className="loading-banner__text">
+          <span className="loading-banner__title">{rankingLabel(prefs)}</span>
+          <span className="loading-banner__sub">
+            Filtering 9,704 Zomato listings, then ranking the top candidates
+          </span>
+        </div>
+        <span className="loading-dot" aria-hidden="true" />
       </div>
       <div className="skeleton-list" aria-hidden="true">
         {SKELETONS.map((skeleton, index) => (
