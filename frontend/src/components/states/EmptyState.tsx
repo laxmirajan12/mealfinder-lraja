@@ -12,9 +12,9 @@ interface EmptyStateProps {
 
 export function EmptyState({ prefs, summary, onAdjust }: EmptyStateProps) {
   const filters: { icon: string; tone: ChipTone; text: string }[] = [
-    { icon: "location_on", tone: "c0", text: prefs.location },
+    { icon: "location_on", tone: "c0", text: prefs.location.trim() || "Any location" },
     { icon: "payments", tone: "c2", text: capitalize(prefs.budget) },
-    { icon: "dinner_dining", tone: "c1", text: prefs.cuisine },
+    { icon: "dinner_dining", tone: "c1", text: prefs.cuisine.trim() || "Any cuisine" },
     { icon: "star", tone: "c5", text: `${prefs.min_rating.toFixed(1)}+` },
   ];
   if (prefs.additional_preferences) {

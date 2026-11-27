@@ -82,6 +82,29 @@ def test_empty_filter_returns_200_without_llm(
     assert fake.calls == []
 
 
+def test_blank_location_and_cuisine_still_returns_matches(
+    api_client, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    client, _ = api_client
+    fake = FakeLLM(
+        {
+            "summary": "Top medium-budget picks.",
+            "rankings": [{"id": "r_1", "explanation": "Strong rating."}],
+        }
+    )
+    monkeypatch.setattr("app.services.recommender.complete", fake.complete)
+
+    response = client.post(
+        "/api/recommendations",
+        json={"budget": "medium", "min_rating": 4.0},
+    )
+    assert response.status_code == 200
+    body = response.json()
+    assert body["candidate_count"] == 2
+    assert body["recommendations"][0]["id"] == "r_1"
+    assert len(fake.calls) == 1
+
+
 def test_happy_path_returns_grounded_cards(
     api_client, monkeypatch: pytest.MonkeyPatch
 ) -> None:

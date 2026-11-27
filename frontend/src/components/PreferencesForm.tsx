@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent, type RefObject } from "react";
+import { useState, type FormEvent, type RefObject } from "react";
 import type { Budget, Meta, Preferences } from "../types";
 import { BUDGET_HINTS, MAX_ADDITIONAL } from "../utils";
 import { Button } from "./Button";
@@ -27,9 +27,6 @@ export function PreferencesForm({
   const [cuisineDraft, setCuisineDraft] = useState("");
   const [minRating, setMinRating] = useState(3.5);
   const [additional, setAdditional] = useState("");
-  const [locationError, setLocationError] = useState(false);
-  const [cuisineError, setCuisineError] = useState(false);
-  const cuisineRef = useRef<HTMLInputElement | null>(null);
 
   const length = additional.length;
   const counterTone =
@@ -39,24 +36,8 @@ export function PreferencesForm({
         ? " value-pill--warn"
         : "";
 
-  function handleLocation(value: string) {
-    setLocation(value);
-    if (value.trim()) setLocationError(false);
-  }
-
-  function handleCuisines(next: string[]) {
-    setCuisines(next);
-    if (next.length) setCuisineError(false);
-  }
-
-  function handleCuisineDraft(value: string) {
-    setCuisineDraft(value);
-    if (value.trim()) setCuisineError(false);
-  }
-
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
-    const trimmedLocation = location.trim();
 
     // Include any half-typed cuisine so nothing the user entered is dropped.
     const pending = cuisineDraft.trim();
@@ -66,20 +47,9 @@ export function PreferencesForm({
         : cuisines;
     const cuisine = allCuisines.join(", ");
 
-    setLocationError(!trimmedLocation);
-    setCuisineError(!cuisine);
-    if (!trimmedLocation) {
-      locationRef.current?.focus();
-      return;
-    }
-    if (!cuisine) {
-      cuisineRef.current?.focus();
-      return;
-    }
-
     const extra = additional.trim();
     onSubmit({
-      location: trimmedLocation,
+      location: location.trim(),
       budget,
       cuisine,
       min_rating: minRating,
@@ -96,24 +66,18 @@ export function PreferencesForm({
 
       <form className="card form" noValidate onSubmit={handleSubmit}>
         <div className="field">
-          <PillLabel htmlFor="location" dot="a" required>
+          <PillLabel htmlFor="location" dot="a">
             Location
           </PillLabel>
           <ComboInput
             id="location"
             inputRef={locationRef}
             value={location}
-            onChange={handleLocation}
+            onChange={setLocation}
             options={meta.locations}
             placeholder="e.g., Koramangala, Bangalore"
-            invalid={locationError}
-            describedBy="location-error"
           />
-          {locationError && (
-            <p className="field__error" id="location-error" role="alert">
-              Please enter a location.
-            </p>
-          )}
+          <p className="field__hint">Optional. Leave blank to search every area.</p>
         </div>
 
         <fieldset className="field fieldset">
@@ -125,25 +89,20 @@ export function PreferencesForm({
         </fieldset>
 
         <div className="field">
-          <PillLabel htmlFor="cuisine" dot="c" required>
+          <PillLabel htmlFor="cuisine" dot="c">
             Cuisine
           </PillLabel>
           <CuisineInput
             id="cuisine"
-            inputRef={cuisineRef}
             selected={cuisines}
-            onSelectedChange={handleCuisines}
+            onSelectedChange={setCuisines}
             draft={cuisineDraft}
-            onDraftChange={handleCuisineDraft}
+            onDraftChange={setCuisineDraft}
             options={meta.cuisines}
-            invalid={cuisineError}
-            describedBy="cuisine-error"
           />
-          {cuisineError && (
-            <p className="field__error" id="cuisine-error" role="alert">
-              Please enter at least one cuisine.
-            </p>
-          )}
+          <p className="field__hint">
+            Optional. Leave blank to include every restaurant.
+          </p>
         </div>
 
         <div className="field">

@@ -10,22 +10,24 @@ from app.domain.models import GroundedRecommendation
 
 
 class RecommendationRequest(BaseModel):
-    location: str = Field(..., min_length=1)
+    location: str = ""
     budget: Literal["low", "medium", "high"]
-    cuisine: str = Field(..., min_length=1)
+    cuisine: str = ""
     min_rating: float = Field(default=0.0, ge=0.0, le=5.0)
     additional_preferences: Optional[str] = Field(default=None, max_length=500)
 
     @field_validator("location", "cuisine", mode="before")
     @classmethod
-    def _strip_required_text(cls, value: object) -> object:
+    def _blank_to_empty(cls, value: object) -> object:
+        if value is None:
+            return ""
         if isinstance(value, str):
             return value.strip()
         return value
 
     @field_validator("additional_preferences", mode="before")
     @classmethod
-    def _strip_optional_text(cls, value: object) -> object:
+    def _blank_to_none(cls, value: object) -> object:
         if value is None:
             return None
         if isinstance(value, str):

@@ -75,23 +75,18 @@
             <div class="field">
               <label class="pill-label" for="location">
                 <span class="dot dot--a" aria-hidden="true"></span>Location
-                <span class="required" aria-hidden="true">*</span>
               </label>
               <input
                 id="location"
                 name="location"
                 class="input"
                 type="text"
-                required
                 autocomplete="off"
                 list="location-options"
                 placeholder="e.g., Koramangala, Bangalore"
-                aria-describedby="location-error"
               />
               <datalist id="location-options"></datalist>
-              <p class="field__error" id="location-error" role="alert" hidden>
-                Please enter a location.
-              </p>
+              <p class="field__hint">Optional. Leave blank to search every area.</p>
             </div>
 
             <fieldset class="field fieldset">
@@ -113,23 +108,18 @@
             <div class="field">
               <label class="pill-label" for="cuisine">
                 <span class="dot dot--c" aria-hidden="true"></span>Cuisine
-                <span class="required" aria-hidden="true">*</span>
               </label>
               <input
                 id="cuisine"
                 name="cuisine"
                 class="input"
                 type="text"
-                required
                 autocomplete="off"
                 list="cuisine-options"
                 placeholder="e.g., North Indian, Italian"
-                aria-describedby="cuisine-error"
               />
               <datalist id="cuisine-options"></datalist>
-              <p class="field__error" id="cuisine-error" role="alert" hidden>
-                Please enter at least one cuisine.
-              </p>
+              <p class="field__hint">Optional. Leave blank to include every restaurant.</p>
               <div class="chip-row" id="cuisine-quick" aria-label="Quick cuisine picks">
                 <button type="button" class="chip chip--pick" data-cuisine="North Indian">North Indian</button>
                 <button type="button" class="chip chip--pick" data-cuisine="South Indian">South Indian</button>
@@ -216,8 +206,8 @@
             </div>
             <h2 class="state__title">Enter your preferences to see top picks</h2>
             <p class="state__copy">
-              Fill in your location, budget, and cravings. Our AI will rank the
-              best spots with match explanations.
+              Set a budget and minimum rating. Add a location or cuisine only if you
+              want to narrow the list.
             </p>
             <div class="chip-row chip-row--center">
               <span class="chip">Date night in Indiranagar</span>

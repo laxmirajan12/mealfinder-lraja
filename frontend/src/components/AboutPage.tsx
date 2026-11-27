@@ -5,7 +5,7 @@ const STEPS = [
     icon: "tune",
     tone: "red",
     title: "1. You set the filters",
-    copy: "Choose a location, budget band, one or more cuisines, and a minimum rating.",
+    copy: "Set a budget and minimum rating. Location and cuisine are optional — leave them blank to see every matching restaurant.",
   },
   {
     icon: "filter_alt",

@@ -37,14 +37,21 @@ function SkeletonCard({
   );
 }
 
+function rankingLabel(prefs: Preferences): string {
+  const cuisine = prefs.cuisine.trim();
+  const location = prefs.location.trim();
+  if (cuisine && location) return `Ranking top ${cuisine} spots in ${location}…`;
+  if (cuisine) return `Ranking top ${cuisine} spots…`;
+  if (location) return `Ranking top spots in ${location}…`;
+  return "Ranking top spots for your budget…";
+}
+
 export function LoadingState({ prefs }: LoadingStateProps) {
   return (
     <div className="state state--loading">
       <div className="loading-head">
         <Icon name="auto_awesome" className="pulse" />
-        <span className="loading-head__title">
-          Ranking top {prefs.cuisine} spots in {prefs.location}…
-        </span>
+        <span className="loading-head__title">{rankingLabel(prefs)}</span>
         <span className="loading-head__sub">
           Filtering the dataset, then ranking with the model
         </span>

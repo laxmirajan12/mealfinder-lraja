@@ -55,6 +55,34 @@ def test_match_location_via_listed_city() -> None:
     assert len(result) == 1
 
 
+def test_blank_location_matches_every_area() -> None:
+    restaurants = [
+        _restaurant(id="r_1"),
+        _restaurant(id="r_2", location="Koramangala", location_key="koramangala"),
+    ]
+    result = match(restaurants, _prefs(location=""))
+    assert [r.id for r in result] == ["r_1", "r_2"]
+
+
+def test_blank_cuisine_matches_every_cuisine() -> None:
+    restaurants = [
+        _restaurant(id="r_1", cuisine_keys=["chinese"], cuisines=["Chinese"]),
+        _restaurant(id="r_2", cuisine_keys=["italian"], cuisines=["Italian"]),
+    ]
+    result = match(restaurants, _prefs(cuisine="   "))
+    assert [r.id for r in result] == ["r_1", "r_2"]
+
+
+def test_blank_location_and_cuisine_still_apply_budget_and_rating() -> None:
+    restaurants = [
+        _restaurant(id="r_keep"),
+        _restaurant(id="r_low_rating", rating=3.0),
+        _restaurant(id="r_high_budget", budget_band="high", cost_for_two=2000),
+    ]
+    result = match(restaurants, _prefs(location="", cuisine="", min_rating=4.0))
+    assert [r.id for r in result] == ["r_keep"]
+
+
 def test_match_fails_wrong_location() -> None:
     restaurants = [_restaurant()]
     assert match(restaurants, _prefs(location="Koramangala")) == []

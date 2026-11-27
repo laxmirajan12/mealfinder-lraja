@@ -21,9 +21,9 @@ class Restaurant(BaseModel):
 
 
 class Preferences(BaseModel):
-    location: str
+    location: str = ""
     budget: str
-    cuisine: str
+    cuisine: str = ""
     min_rating: float = 0.0
     additional_preferences: str = ""
 

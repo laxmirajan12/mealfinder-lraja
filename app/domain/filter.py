@@ -24,8 +24,9 @@ def normalize_key(value: str) -> str:
 
 
 def _matches_location(restaurant: Restaurant, location_key: str) -> bool:
+    """Blank location matches every area."""
     if not location_key:
-        return False
+        return True
     if restaurant.location_key == location_key:
         return True
     return normalize_key(restaurant.listed_city) == location_key
@@ -38,9 +39,12 @@ def split_cuisine_keys(cuisine: str) -> list[str]:
 
 
 def _matches_cuisine(restaurant: Restaurant, cuisine_keys: list[str]) -> bool:
-    """True if any requested cuisine is a substring of any restaurant cuisine."""
+    """True if any requested cuisine is a substring of any restaurant cuisine.
+
+    An empty request matches every restaurant.
+    """
     if not cuisine_keys:
-        return False
+        return True
     return any(
         wanted in key for wanted in cuisine_keys for key in restaurant.cuisine_keys
     )

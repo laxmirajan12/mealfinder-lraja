@@ -10,8 +10,6 @@
   const budgetHint = document.getElementById("budget-hint");
   const charCounter = document.getElementById("char-counter");
   const additionalInput = document.getElementById("additional_preferences");
-  const locationError = document.getElementById("location-error");
-  const cuisineError = document.getElementById("cuisine-error");
   const cuisineQuick = document.getElementById("cuisine-quick");
 
   const SUBMIT_LABEL = "Find restaurants";
@@ -85,24 +83,7 @@
   enableDatalistReselect(form.location);
   enableDatalistReselect(form.cuisine);
 
-  function setFieldError(input, errorEl, message) {
-    if (message) {
-      errorEl.textContent = message;
-      errorEl.hidden = false;
-      input.setAttribute("aria-invalid", "true");
-    } else {
-      errorEl.hidden = true;
-      input.removeAttribute("aria-invalid");
-    }
-  }
-
-  form.location.addEventListener("input", () => {
-    if (form.location.value.trim()) setFieldError(form.location, locationError, "");
-  });
-  form.cuisine.addEventListener("input", () => {
-    if (form.cuisine.value.trim()) setFieldError(form.cuisine, cuisineError, "");
-    syncQuickChips();
-  });
+  form.cuisine.addEventListener("input", syncQuickChips);
 
   function syncQuickChips() {
     const current = form.cuisine.value.trim().toLowerCase();
@@ -119,7 +100,6 @@
     if (!chip) return;
     const selected = chip.classList.contains("is-selected");
     form.cuisine.value = selected ? "" : chip.dataset.cuisine;
-    if (form.cuisine.value) setFieldError(form.cuisine, cuisineError, "");
     syncQuickChips();
   });
 
@@ -198,20 +178,6 @@
     const cuisine = form.cuisine.value.trim();
     const additional = form.additional_preferences.value.trim();
 
-    let valid = true;
-    if (!location) {
-      setFieldError(form.location, locationError, "Please enter a location.");
-      valid = false;
-    }
-    if (!cuisine) {
-      setFieldError(form.cuisine, cuisineError, "Please enter at least one cuisine.");
-      valid = false;
-    }
-    if (!valid) {
-      (location ? form.cuisine : form.location).focus();
-      return null;
-    }
-
     const min_rating = Number(form.min_rating.value);
     if (Number.isNaN(min_rating) || min_rating < 0 || min_rating > 5) {
       throw new Error("Minimum rating must be between 0 and 5.");
@@ -247,9 +213,9 @@
 
   function renderEcho(prefs) {
     const chips = [
-      ["location_on", "chip--c0", prefs.location],
+      ["location_on", "chip--c0", prefs.location || "Any location"],
       ["payments", "chip--c2", capitalize(prefs.budget)],
-      ["dinner_dining", "chip--c1", prefs.cuisine],
+      ["dinner_dining", "chip--c1", prefs.cuisine || "Any cuisine"],
       ["star", "chip--c5", `${Number(prefs.min_rating).toFixed(1)}+`],
     ];
     if (prefs.additional_preferences) {
@@ -346,9 +312,18 @@
     return "Request failed. Check your inputs and try again.";
   }
 
+  function rankingTitle(payload) {
+    const cuisine = (payload.cuisine || "").trim();
+    const location = (payload.location || "").trim();
+    if (cuisine && location) return `Ranking top ${cuisine} spots in ${location}…`;
+    if (cuisine) return `Ranking top ${cuisine} spots…`;
+    if (location) return `Ranking top spots in ${location}…`;
+    return "Ranking top spots for your budget…";
+  }
+
   async function requestRecommendations(payload) {
     lastPayload = payload;
-    loadingTitle.textContent = `Ranking top ${payload.cuisine} spots in ${payload.location}…`;
+    loadingTitle.textContent = rankingTitle(payload);
     showState("loading");
     setLoading(true);
 

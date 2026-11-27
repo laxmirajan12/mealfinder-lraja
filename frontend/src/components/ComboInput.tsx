@@ -41,7 +41,6 @@ export function ComboInput({
         type="text"
         autoComplete="off"
         list={listId}
-        required
         value={value}
         placeholder={placeholder}
         aria-invalid={invalid || undefined}

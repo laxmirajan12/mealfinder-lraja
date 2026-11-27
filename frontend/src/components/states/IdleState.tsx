@@ -43,8 +43,8 @@ export function IdleState() {
       </div>
       <h2 className="state__title">Enter your preferences to see top picks</h2>
       <p className="state__copy">
-        Fill in your location, budget, and cravings. Our AI will rank the best
-        spots with match explanations.
+        Set a budget and minimum rating. Add a location or cuisine only if you
+        want to narrow the list.
       </p>
       <div className="chip-row chip-row--center">
         <Chip>Date night in Indiranagar</Chip>
